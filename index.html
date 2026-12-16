@@ -113,8 +113,16 @@
       <label>Opis <span class="optional">(neobvezno)</span><textarea id="description" rows="5" maxlength="10000" placeholder="Kaj se je zgodilo? Zakaj je pomembno?"></textarea></label>
 
       <div class="image-grid">
-        <label>Slika 1 <span class="optional">(neobvezno)</span><input id="image-one" type="file" accept="image/jpeg,image/png,image/webp"><span class="file-note" id="image-one-note"></span></label>
-        <label>Slika 2 <span class="optional">(neobvezno)</span><input id="image-two" type="file" accept="image/jpeg,image/png,image/webp"><span class="file-note" id="image-two-note"></span></label>
+        <div class="image-control">
+          <label>Slika 1 <span class="optional">(neobvezno)</span><input id="image-one" type="file" accept="image/jpeg,image/png,image/webp"><span class="file-note" id="image-one-note"></span></label>
+          <div class="image-preview" id="image-one-preview-wrap" hidden><img id="image-one-preview" alt="Predogled slike 1"></div>
+          <label class="position-control">Navpični položaj <output id="image-one-position-value">50 %</output><input id="image-one-position" type="range" min="0" max="100" value="50"></label>
+        </div>
+        <div class="image-control">
+          <label>Slika 2 <span class="optional">(neobvezno)</span><input id="image-two" type="file" accept="image/jpeg,image/png,image/webp"><span class="file-note" id="image-two-note"></span></label>
+          <div class="image-preview" id="image-two-preview-wrap" hidden><img id="image-two-preview" alt="Predogled slike 2"></div>
+          <label class="position-control">Navpični položaj <output id="image-two-position-value">50 %</output><input id="image-two-position" type="range" min="0" max="100" value="50"></label>
+        </div>
       </div>
 
       <p class="form-error" id="event-error"></p>
