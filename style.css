@@ -89,6 +89,12 @@ legend { padding: 0 6px; color: var(--accent); font-weight: 700; font-size: .8re
 .checkbox-row { flex-direction: row !important; align-items: center; gap: 9px !important; }
 .checkbox-row input { width: auto; }
 .image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.image-control { min-width: 0; }
+.image-preview { margin-top: -4px; }
+.image-preview img { display: block; width: 100%; height: 130px; object-fit: cover; border-radius: 10px; }
+.position-control { margin-top: 10px !important; }
+.position-control output { float: right; color: var(--muted); font-weight: 400; }
+input[type="range"] { width: 100%; padding: 0; accent-color: var(--accent); }
 .file-note { color: var(--muted); font-size: .73rem; font-weight: 400; }
 .form-error { min-height: 20px; margin: 4px 0 10px; font-size: .84rem; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
