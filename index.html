@@ -59,8 +59,8 @@
   </main>
 
   <dialog id="auth-dialog">
-    <form method="dialog" class="dialog-card" id="auth-form">
-      <button class="close" value="cancel" aria-label="Zapri">×</button>
+    <form class="dialog-card" id="auth-form">
+      <button class="close" id="close-auth" type="button" aria-label="Zapri">×</button>
       <p class="eyebrow">UREJANJE</p>
       <h2>Vnesi geslo</h2>
       <p class="muted">Za dodajanje, urejanje in brisanje dogodkov.</p>
@@ -71,8 +71,8 @@
   </dialog>
 
   <dialog id="event-dialog">
-    <form method="dialog" class="dialog-card wide" id="event-form">
-      <button class="close" value="cancel" aria-label="Zapri">×</button>
+    <form class="dialog-card wide" id="event-form">
+      <button class="close" id="close-event" type="button" aria-label="Zapri">×</button>
       <p class="eyebrow" id="form-eyebrow">NOVI VNOS</p>
       <h2 id="form-title">Dodaj dogodek</h2>
       <input type="hidden" id="event-id">
@@ -133,7 +133,7 @@
 
       <p class="form-error" id="event-error"></p>
       <div class="dialog-actions">
-        <button class="secondary" value="cancel">Prekliči</button>
+        <button class="secondary" id="cancel-event" type="button">Prekliči</button>
         <button class="primary" id="save-event" type="submit">Shrani dogodek</button>
       </div>
     </form>
@@ -141,15 +141,15 @@
 
   <dialog id="detail-dialog">
     <article class="dialog-card detail-card">
-      <button class="close" id="close-detail" aria-label="Zapri">×</button>
+      <button class="close" id="close-detail" type="button" aria-label="Zapri">×</button>
       <span class="tag-pill" id="detail-tag"></span>
       <h2 id="detail-title"></h2>
       <p class="detail-date" id="detail-date"></p>
       <div class="detail-images" id="detail-images"></div>
       <p class="detail-description" id="detail-description"></p>
       <div class="dialog-actions">
-        <button class="secondary" id="edit-event">Uredi</button>
-        <button class="danger" id="delete-event">Izbriši</button>
+        <button class="secondary" id="edit-event" type="button">Uredi</button>
+        <button class="danger" id="delete-event" type="button">Izbriši</button>
       </div>
     </article>
   </dialog>
