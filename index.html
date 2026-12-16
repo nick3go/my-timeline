@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moja časovnica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">OSEBNI ARHIV</p>
+        <h1>Moja časovnica</h1>
+        <p class="intro">Spomini, projekti in trenutki, ki so me oblikovali.</p>
+      </div>
+      <button class="primary" id="add-event">＋ Dodaj dogodek</button>
+    </header>
+
+    <section class="legend" aria-label="Oznake">
+      <span class="legend-title">Oznake</span>
+      <span class="legend-item"><i class="dot school"></i>šola</span>
+      <span class="legend-item"><i class="dot scouts"></i>taborniki</span>
+      <span class="legend-item"><i class="dot firefighters"></i>gasilci</span>
+      <span class="legend-item"><i class="dot private"></i zasebno življenje</span>
+      <span class="legend-item"><i class="dot other"></i>ostalo</span>
+    </section>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <section class="timeline-shell" aria-label="Časovnica">
+      <div class="timeline-scroll" id="timeline-scroll">
+        <div class="timeline" id="timeline">
+          <div class="birth-marker">
+            <span class="birth-dot"></span>
+            <strong>Rojstvo</strong>
+            <small>6. september 2008</small>
+          </div>
+          <div class="timeline-line"></div>
+          <div class="events" id="events"></div>
+          <div class="now-marker">
+            <span class="now-dot"></span>
+            <strong>Danes</strong>
+            <small id="today-label"></small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="empty-state" id="empty-state" hidden>
+      <span class="empty-icon">✦</span>
+      <h2>Časovnica je pripravljena</h2>
+      <p>Dodaj prvi spomin, dosežek ali projekt.</p>
+      <button class="primary" id="empty-add">Dodaj prvi dogodek</button>
+    </section>
+  </main>
+
+  <dialog id="auth-dialog">
+    <form method="dialog" class="dialog-card" id="auth-form">
+      <button class="close" value="cancel" aria-label="Zapri">×</button>
+      <p class="eyebrow">UREJANJE</p>
+      <h2>Vnesi geslo</h2>
+      <p class="muted">Za dodajanje, urejanje in brisanje dogodkov.</p>
+      <label>Geslo<input id="password" type="password" autocomplete="off" required></label>
+      <p class="form-error" id="auth-error"></p>
+      <button class="primary" type="submit">Nadaljuj</button>
+    </form>
+  </dialog>
+
+  <dialog id="event-dialog">
+    <form method="dialog" class="dialog-card wide" id="event-form">
+      <button class="close" value="cancel" aria-label="Zapri">×</button>
+      <p class="eyebrow" id="form-eyebrow">NOVI VNOS</p>
+      <h2 id="form-title">Dodaj dogodek</h2>
+      <input type="hidden" id="event-id">
+      <input type="hidden" id="event-revision">
+
+      <label>Naslov<input id="title" maxlength="160" required placeholder="Npr. Prvi dan na Vegovi"></label>
+
+      <label>Oznaka
+        <select id="tag" required>
+          <option value="šola">šola</option>
+          <option value="taborniki">taborniki</option>
+          <option value="gasilci">gasilci</option>
+          <option value="zasebno življenje">zasebno življenje</option>
+          <option value="ostalo">ostalo</option>
+        </select>
+      </label>
+
+      <fieldset>
+        <legend>Začetek</legend>
+        <div class="date-row">
+          <label>Natančnost
+            <select id="start-precision">
+              <option value="day">dan, mesec in leto</option>
+              <option value="month">mesec in leto</option>
+              <option value="year">samo leto</option>
+            </select>
+          </label>
+          <label>Leto<input id="start-year" type="number" min="1900" max="2200" required></label>
+          <label id="start-month-wrap">Mesec<select id="start-month"></select></label>
+          <label id="start-day-wrap">Dan<input id="start-day" type="number" min="1" max="31"></label>
+        </div>
+      </fieldset>
+
+      <label class="checkbox-row"><input id="has-end" type="checkbox"> Dogodek ima končni datum</label>
+
+      <fieldset id="end-fieldset" hidden>
+        <legend>Konec</legend>
+        <div class="date-row">
+          <label>Natančnost
+            <select id="end-precision">
+              <option value="day">dan, mesec in leto</option>
+              <option value="month">mesec in leto</option>
+              <option value="year">samo leto</option>
+            </select>
+          </label>
+          <label>Leto<input id="end-year" type="number" min="1900" max="2200"></label>
+          <label id="end-month-wrap">Mesec<select id="end-month"></select></label>
+          <label id="end-day-wrap">Dan<input id="end-day" type="number" min="1" max="31"></label>
+        </div>
+      </fieldset>
+
+      <label>Opis <span class="optional">(neobvezno)</span><textarea id="description" rows="5" maxlength="10000" placeholder="Kaj se je zgodilo? Zakaj je pomembno?"></textarea></label>
+
+      <div class="image-grid">
+        <label>Slika 1 <span class="optional">(neobvezno)</span><input id="image-one" type="file" accept="image/jpeg,image/png,image/webp"><span class="file-note" id="image-one-note"></span></label>
+        <label>Slika 2 <span class="optional">(neobvezno)</span><input id="image-two" type="file" accept="image/jpeg,image/png,image/webp"><span class="file-note" id="image-two-note"></span></label>
+      </div>
+
+      <p class="form-error" id="event-error"></p>
+      <div class="dialog-actions">
+        <button class="secondary" value="cancel">Prekliči</button>
+        <button class="primary" id="save-event" type="submit">Shrani dogodek</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog">
+    <article class="dialog-card detail-card">
+      <button class="close" id="close-detail" aria-label="Zapri">×</button>
+      <span class="tag-pill" id="detail-tag"></span>
+      <h2 id="detail-title"></h2>
+      <p class="detail-date" id="detail-date"></p>
+      <div class="detail-images" id="detail-images"></div>
+      <p class="detail-description" id="detail-description"></p>
+      <div class="dialog-actions">
+        <button class="secondary" id="edit-event">Uredi</button>
+        <button class="danger" id="delete-event">Izbriši</button>
+      </div>
+    </article>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
