@@ -171,8 +171,10 @@ function updatePrecisionFields(prefix) {
   const precision = $(prefix + '-precision').value;
   $(prefix + '-month-wrap').hidden = precision === 'year';
   $(prefix + '-day-wrap').hidden = precision !== 'day';
-  $(prefix + '-month').required = precision !== 'year';
-  $(prefix + '-day').required = precision === 'day';
+  const active = prefix !== 'end' || $('has-end').checked;
+  $(prefix + '-year').required = active;
+  $(prefix + '-month').required = active && precision !== 'year';
+  $(prefix + '-day').required = active && precision === 'day';
 }
 
 function formDate(prefix) {
@@ -203,6 +205,13 @@ function fillDate(prefix, value) {
   updatePrecisionFields(prefix);
 }
 
+function updateEndFieldset() {
+  const enabled = $('has-end').checked;
+  $('end-fieldset').hidden = !enabled;
+  $('end-fieldset').disabled = !enabled;
+  updatePrecisionFields('end');
+}
+
 function openForm(event = null) {
   selectedEvent = event;
   $('event-form').reset();
@@ -214,7 +223,7 @@ function openForm(event = null) {
   $('save-event').textContent = event ? 'Shrani spremembe' : 'Shrani dogodek';
   showError('event-error', '');
   $('has-end').checked = Boolean(event?.end);
-  $('end-fieldset').hidden = !event?.end;
+  updateEndFieldset();
   if (event) {
     $('title').value = event.title;
     $('tag').value = event.tag;
@@ -227,7 +236,7 @@ function openForm(event = null) {
   } else {
     fillDate('start', '2008-09-06');
     fillDate('end', '2008-09-06');
-    $('end-fieldset').hidden = true;
+    updateEndFieldset();
   }
   updatePrecisionFields('start');
   updatePrecisionFields('end');
@@ -355,7 +364,7 @@ $('close-auth').addEventListener('click', () => $('auth-dialog').close());
 $('close-event').addEventListener('click', () => $('event-dialog').close());
 $('cancel-event').addEventListener('click', () => $('event-dialog').close());
 $('close-detail').addEventListener('click', () => $('detail-dialog').close());
-$('has-end').addEventListener('change', () => { $('end-fieldset').hidden = !$('has-end').checked; });
+$('has-end').addEventListener('change', updateEndFieldset);
 ['start', 'end'].forEach(prefix => $(prefix + '-precision').addEventListener('change', () => updatePrecisionFields(prefix)));
 $('image-one').addEventListener('change', () => processImage($('image-one'), 0).catch(error => showError('event-error', error.message)));
 $('image-two').addEventListener('change', () => processImage($('image-two'), 1).catch(error => showError('event-error', error.message)));
