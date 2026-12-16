@@ -351,6 +351,9 @@ $('edit-event').addEventListener('click', () => {
 
 $('add-event').addEventListener('click', () => ensureUnlocked(() => openForm()));
 $('empty-add').addEventListener('click', () => ensureUnlocked(() => openForm()));
+$('close-auth').addEventListener('click', () => $('auth-dialog').close());
+$('close-event').addEventListener('click', () => $('event-dialog').close());
+$('cancel-event').addEventListener('click', () => $('event-dialog').close());
 $('close-detail').addEventListener('click', () => $('detail-dialog').close());
 $('has-end').addEventListener('change', () => { $('end-fieldset').hidden = !$('has-end').checked; });
 ['start', 'end'].forEach(prefix => $(prefix + '-precision').addEventListener('change', () => updatePrecisionFields(prefix)));
