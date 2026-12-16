@@ -17,6 +17,7 @@ let unlockedPassword = '';
 let selectedEvent = null;
 let pendingAction = null;
 let draftImages = ['', ''];
+let draftPositions = [50, 50];
 
 function setStatus(message, error = false) {
   const node = $('status');
@@ -70,6 +71,24 @@ function escapeText(value) {
   return String(value || '');
 }
 
+function updateImagePreview(index) {
+  const name = index === 0 ? 'one' : 'two';
+  const wrap = $('image-' + name + '-preview-wrap');
+  const preview = $('image-' + name + '-preview');
+  const position = Math.max(0, Math.min(100, Number(draftPositions[index]) || 50));
+  $('image-' + name + '-position').value = String(position);
+  $('image-' + name + '-position-value').value = position + ' %';
+  $('image-' + name + '-position-value').textContent = position + ' %';
+  if (!draftImages[index]) {
+    wrap.hidden = true;
+    preview.removeAttribute('src');
+    return;
+  }
+  preview.src = draftImages[index];
+  preview.style.objectPosition = 'center ' + position + '%';
+  wrap.hidden = false;
+}
+
 function ensureUnlocked(action) {
   if (unlockedPassword) {
     action();
@@ -113,6 +132,7 @@ function render() {
       image.src = event.imageOne;
       image.alt = '';
       image.loading = 'lazy';
+      image.style.objectPosition = 'center ' + (event.imageOnePosition ?? 50) + '%';
       card.append(image);
     }
     const pill = document.createElement('span');
@@ -154,6 +174,8 @@ function openDetail(event) {
     const image = document.createElement('img');
     image.src = source;
     image.alt = event.title + ' – slika ' + (index + 1);
+    const position = index === 0 ? event.imageOnePosition : event.imageTwoPosition;
+    image.style.objectPosition = 'center ' + (position ?? 50) + '%';
     images.append(image);
   });
   images.hidden = images.children.length === 0;
@@ -216,6 +238,7 @@ function openForm(event = null) {
   selectedEvent = event;
   $('event-form').reset();
   draftImages = ['', ''];
+  draftPositions = [50, 50];
   $('event-id').value = event?.id || crypto.randomUUID();
   $('event-revision').value = event?.revision || '';
   $('form-eyebrow').textContent = event ? 'UREDI VNOS' : 'NOVI VNOS';
@@ -231,6 +254,7 @@ function openForm(event = null) {
     if (event.end) fillDate('end', event.end);
     $('description').value = event.description || '';
     draftImages = [event.imageOne || '', event.imageTwo || ''];
+    draftPositions = [event.imageOnePosition ?? 50, event.imageTwoPosition ?? 50];
     $('image-one-note').textContent = event.imageOne ? 'Obstoječa slika bo ohranjena.' : '';
     $('image-two-note').textContent = event.imageTwo ? 'Obstoječa slika bo ohranjena.' : '';
   } else {
@@ -240,6 +264,8 @@ function openForm(event = null) {
   }
   updatePrecisionFields('start');
   updatePrecisionFields('end');
+  updateImagePreview(0);
+  updateImagePreview(1);
   $('event-dialog').showModal();
 }
 
@@ -285,6 +311,7 @@ async function processImage(input, index) {
   const data = await readFile(file);
   draftImages[index] = await compressImage(data);
   $('image-' + (index === 0 ? 'one' : 'two') + '-note').textContent = 'Nova slika pripravljena.';
+  updateImagePreview(index);
 }
 
 $('auth-form').addEventListener('submit', async event => {
@@ -324,7 +351,9 @@ $('event-form').addEventListener('submit', async event => {
         end,
         description: $('description').value.trim(),
         imageOne: draftImages[0],
-        imageTwo: draftImages[1]
+        imageTwo: draftImages[1],
+        imageOnePosition: draftPositions[0],
+        imageTwoPosition: draftPositions[1]
       }
     };
     await api(payload);
@@ -368,6 +397,13 @@ $('has-end').addEventListener('change', updateEndFieldset);
 ['start', 'end'].forEach(prefix => $(prefix + '-precision').addEventListener('change', () => updatePrecisionFields(prefix)));
 $('image-one').addEventListener('change', () => processImage($('image-one'), 0).catch(error => showError('event-error', error.message)));
 $('image-two').addEventListener('change', () => processImage($('image-two'), 1).catch(error => showError('event-error', error.message)));
+[0, 1].forEach(index => {
+  const name = index === 0 ? 'one' : 'two';
+  $('image-' + name + '-position').addEventListener('input', event => {
+    draftPositions[index] = Number(event.target.value);
+    updateImagePreview(index);
+  });
+});
 
 populateMonths();
 updatePrecisionFields('start');
