@@ -57,8 +57,10 @@ h2 { margin: 0 0 12px; font-size: 1.8rem; }
 .events { position: relative; z-index: 1; display: flex; align-items: stretch; min-height: 540px; }
 .event-slot { position: relative; width: 265px; flex: 0 0 265px; min-height: 540px; }
 .event-slot::before { z-index: 1; pointer-events: none; content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; border: 3px solid var(--paper); border-radius: 50%; background: var(--tag-color); box-shadow: 0 0 0 2px var(--tag-color); transform: translate(-50%, -50%); }
-.event-slot::after { z-index: 0; pointer-events: none; content: ""; position: absolute; left: 50%; width: 2px; height: calc(50% - 17px); background: var(--tag-color); transform: translateX(-50%); }
-.event-slot.above::after { top: 0; } .event-slot.below::after { bottom: 0; }
+.event-slot::after { display: none; }
+.event-card::after { content: ""; position: absolute; z-index: -1; left: 50%; width: 2px; height: 34px; background: var(--tag-color); transform: translateX(-50%); pointer-events: none; }
+.event-slot.above .event-card::after { top: 100%; }
+.event-slot.below .event-card::after { bottom: 100%; }
 .event-card { z-index: 2; position: absolute; left: 12px; right: 12px; width: 241px; border: 1px solid #e8e1dc; border-top: 4px solid var(--tag-color); border-radius: 14px; padding: 15px; color: var(--ink); text-align: left; background: var(--card); box-shadow: 0 8px 22px rgba(48,39,49,.07); transition: .2s ease; }
 .event-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(48,39,49,.13); }
 .event-slot.above .event-card { bottom: calc(50% + 28px); } .event-slot.below .event-card { top: calc(50% + 28px); }
@@ -112,8 +114,7 @@ legend { padding: 0 6px; color: var(--accent); font-weight: 700; font-size: .8re
   .events { display: block; min-height: 0; }
   .event-slot { width: 100%; min-height: 0; padding: 0 0 26px; }
   .event-slot::before { left: -20px; top: 23px; transform: translate(-50%, -50%); }
-  .event-slot::after { left: -20px; top: 23px; bottom: -3px; width: 2px; height: auto; transform: translateX(-50%); }
-  .event-slot.above::after, .event-slot.below::after { top: 23px; bottom: -3px; }
+  .event-slot::after { display: none; }
   .event-card, .event-slot.above .event-card, .event-slot.below .event-card { position: relative; left: 0; right: auto; top: auto; bottom: auto; width: 100%; }
   .now-marker { margin-top: 3px; }
   .date-row { grid-template-columns: 1fr 1fr; }
