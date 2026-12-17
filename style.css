@@ -9,6 +9,7 @@
   --scouts: #5b9b70;
   --firefighters: #ce5b52;
   --private: #9c78ba;
+  --travel: #4d8fd1;
   --other: #929292;
   --shadow: 0 14px 40px rgba(48, 39, 49, .08);
 }
@@ -40,7 +41,7 @@ h2 { margin: 0 0 12px; font-size: 1.8rem; }
 .legend-title { color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-right: 4px; }
 .legend-item { display: inline-flex; gap: 7px; align-items: center; color: #5e5960; font-size: .87rem; }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.school { background: var(--school); } .scouts { background: var(--scouts); } .firefighters { background: var(--firefighters); } .private { background: var(--private); } .other { background: var(--other); }
+.school { background: var(--school); } .scouts { background: var(--scouts); } .firefighters { background: var(--firefighters); } .private { background: var(--private); } .travel { background: var(--travel); } .other { background: var(--other); }
 .status { min-height: 0; color: var(--muted); font-size: .86rem; }
 .status.error, .form-error { color: #b7463e; }
 .timeline-shell { margin-top: 6px; border-radius: 24px; background: rgba(255,255,255,.58); box-shadow: var(--shadow); overflow: hidden; }
