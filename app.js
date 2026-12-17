@@ -10,6 +10,7 @@ const tagColors = {
   'taborniki': '#5b9b70',
   'gasilci': '#ce5b52',
   'zasebno življenje': '#9c78ba',
+  'potovanja': '#4d8fd1',
   'ostalo': '#929292'
 };
 let events = [];
@@ -60,7 +61,7 @@ function dateRange(event) {
 }
 
 function tagClass(tag) {
-  return tag === 'šola' ? 'school' : tag === 'taborniki' ? 'scouts' : tag === 'gasilci' ? 'firefighters' : tag === 'zasebno življenje' ? 'private' : 'other';
+  return tag === 'šola' ? 'school' : tag === 'taborniki' ? 'scouts' : tag === 'gasilci' ? 'firefighters' : tag === 'zasebno življenje' ? 'private' : tag === 'potovanja' ? 'travel' : 'other';
 }
 
 function setTagColor(element, tag) {
